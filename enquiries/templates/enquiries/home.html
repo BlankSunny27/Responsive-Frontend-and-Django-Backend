@@ -1,0 +1,565 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropbox Sign - Simple eSignatures</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        color: #191919;
+        background: #ffffff;
+      }
+
+      /* NAVIGATION */
+      header {
+        width: 100%;
+        padding: 20px 7%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #eeeeee;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: bold;
+        color: #0061ff;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #222222;
+        font-size: 14px;
+      }
+
+      .nav-button {
+        background: #0061ff;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 5px;
+      }
+
+      .menu-toggle {
+        display: none;
+        border: none;
+        background: none;
+        font-size: 27px;
+        cursor: pointer;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        padding: 85px 7%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+        background: #f7f9fc;
+      }
+
+      .hero-content {
+        max-width: 540px;
+      }
+
+      .hero-content h1 {
+        font-size: 54px;
+        line-height: 1.12;
+        margin-bottom: 25px;
+        letter-spacing: -2px;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #555555;
+        margin-bottom: 30px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .primary-button,
+      .secondary-button {
+        display: inline-block;
+        padding: 15px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .primary-button {
+        background: #0061ff;
+        color: white;
+      }
+
+      .secondary-button {
+        border: 1px solid #0061ff;
+        color: #0061ff;
+      }
+
+      .hero-image {
+        flex: 1;
+        max-width: 490px;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.09);
+      }
+
+      .document {
+        border: 1px solid #dddddd;
+        padding: 25px;
+        min-height: 280px;
+        border-radius: 6px;
+      }
+
+      .document h3 {
+        margin-bottom: 25px;
+      }
+
+      .document-line {
+        height: 9px;
+        background: #e8edf5;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      .signature {
+        margin-top: 35px;
+        color: #0061ff;
+        font-family: cursive;
+        font-size: 30px;
+        border-bottom: 1px solid #cccccc;
+        display: inline-block;
+      }
+
+      .signed-label {
+        color: #16834a;
+        font-size: 13px;
+        margin-top: 12px;
+      }
+
+      /* SECTION ONE */
+      .features {
+        padding: 85px 7%;
+        text-align: center;
+      }
+
+      .section-heading {
+        max-width: 700px;
+        margin: 0 auto 50px;
+      }
+
+      .section-heading h2 {
+        font-size: 38px;
+        margin-bottom: 18px;
+      }
+
+      .section-heading p {
+        color: #666666;
+        line-height: 1.7;
+        font-size: 17px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        text-align: left;
+      }
+
+      .feature-card {
+        padding: 30px;
+        background: #f7f9fc;
+        border-radius: 10px;
+      }
+
+      .feature-icon {
+        font-size: 35px;
+        margin-bottom: 20px;
+      }
+
+      .feature-card h3 {
+        font-size: 21px;
+        margin-bottom: 15px;
+      }
+
+      .feature-card p {
+        color: #666666;
+        line-height: 1.7;
+      }
+
+      /* SECTION TWO */
+      .workflow {
+        padding: 85px 7%;
+        background: #f7f9fc;
+        text-align: center;
+      }
+
+      .workflow-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        text-align: left;
+      }
+
+      .workflow-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+      }
+
+      .step-number {
+        width: 40px;
+        height: 40px;
+        background: #e5efff;
+        color: #0061ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .workflow-card h3 {
+        margin-bottom: 12px;
+      }
+
+      .workflow-card p {
+        color: #666666;
+        line-height: 1.6;
+      }
+
+      /* CONTACT FORM */
+      .contact {
+        padding: 85px 7%;
+      }
+
+      .contact-container {
+        max-width: 600px;
+        margin: auto;
+      }
+
+      .contact-container h2 {
+        text-align: center;
+        font-size: 35px;
+        margin-bottom: 15px;
+      }
+
+      .contact-container > p {
+        text-align: center;
+        color: #666666;
+        margin-bottom: 30px;
+      }
+
+      .contact-form label {
+        display: block;
+        margin: 15px 0 8px;
+        font-weight: bold;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #cccccc;
+        border-radius: 5px;
+        font: inherit;
+      }
+
+      .contact-form textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .contact-form button {
+        margin-top: 20px;
+        padding: 14px 25px;
+        background: #0061ff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .success-message {
+        padding: 14px;
+        background: #e6f7ed;
+        color: #176b3a;
+        margin-bottom: 20px;
+        border-radius: 5px;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #171717;
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+
+      /* MOBILE RESPONSIVENESS */
+      @media (max-width: 768px) {
+        header {
+          padding: 18px 5%;
+          flex-wrap: wrap;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        nav {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          align-items: flex-start;
+          padding-top: 20px;
+          gap: 20px;
+        }
+
+        nav.active {
+          display: flex;
+        }
+
+        .hero {
+          padding: 60px 6%;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .hero-content h1 {
+          font-size: 40px;
+        }
+
+        .hero-image {
+          width: 100%;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .workflow-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-heading h2 {
+          font-size: 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+    <header>
+      <div class="logo">Dropbox Sign</div>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <nav id="navigation">
+        <a href="#features">Features</a>
+        <a href="#workflow">How it works</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-button">Get in touch</a>
+      </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Simplify eSignatures for every team</h1>
+
+        <p>
+          Send, sign, and manage agreements without the extra complexity. Move
+          your work forward with simple, secure electronic signatures.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="primary-button"> Get started </a>
+
+          <a href="#features" class="secondary-button"> Explore features </a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="document">
+          <h3>Agreement Document</h3>
+
+          <div class="document-line"></div>
+          <div class="document-line"></div>
+          <div class="document-line"></div>
+          <div class="document-line" style="width: 65%"></div>
+
+          <div class="signature">John Smith</div>
+          <p class="signed-label">✓ Successfully signed</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIRST SECTION -->
+    <section class="features" id="features">
+      <div class="section-heading">
+        <h2>Make eSignature work the way you do</h2>
+
+        <p>
+          Everything you need to send documents, collect signatures, and manage
+          your agreements efficiently.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📄</div>
+          <h3>Choose your workflow</h3>
+          <p>
+            Send documents from a web application or integrate eSignatures into
+            your own product.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Build without busywork</h3>
+          <p>
+            Simplify repetitive tasks and get your agreements ready for signing
+            faster.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Stay secure</h3>
+          <p>
+            Keep your agreements protected with secure workflows and document
+            tracking.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECOND SECTION -->
+    <section class="workflow" id="workflow">
+      <div class="section-heading">
+        <h2>Go from sent to signed, faster</h2>
+
+        <p>Your digital signature workflow in just a few simple steps.</p>
+      </div>
+
+      <div class="workflow-grid">
+        <div class="workflow-card">
+          <div class="step-number">1</div>
+          <h3>Choose your file</h3>
+          <p>Start with a document from your computer or connected storage.</p>
+        </div>
+
+        <div class="workflow-card">
+          <div class="step-number">2</div>
+          <h3>Prepare to sign</h3>
+          <p>Add signers, signature fields, and a personalised message.</p>
+        </div>
+
+        <div class="workflow-card">
+          <div class="step-number">3</div>
+          <h3>Send the agreement</h3>
+          <p>Recipients review your document and sign it securely.</p>
+        </div>
+
+        <div class="workflow-card">
+          <div class="step-number">4</div>
+          <h3>Save your documents</h3>
+          <p>Keep your completed agreements organised in one place.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DJANGO CONTACT FORM -->
+    <section class="contact" id="contact">
+      <div class="contact-container">
+        <h2>Get in touch</h2>
+
+        <p>Have a question? Send us an enquiry.</p>
+
+        {% if messages %} {% for message in messages %}
+        <p class="success-message">{{ message }}</p>
+        {% endfor %} {% endif %}
+
+        <form method="POST" class="contact-form">
+          {% csrf_token %}
+
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+
+          <button type="submit">Submit Enquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Dropbox Sign - Simplifying electronic signatures.</p>
+      <p>Created as a Web Development Internship Assignment.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const navigation = document.getElementById("navigation");
+
+      menuToggle.addEventListener("click", function () {
+        navigation.classList.toggle("active");
+
+        const isOpen = navigation.classList.contains("active");
+        menuToggle.setAttribute("aria-expanded", isOpen);
+      });
+
+      navigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navigation.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
+  </body>
+</html>
